@@ -4,6 +4,7 @@ Command-line utilities for the `valecreative-prod` Firebase project:
 
 - `set_admin_claim.py` — grant/remove the `admin` custom claim used by the backoffice
 - `normalize_data.py` — align existing Firestore/Storage data (image file names, Cache-Control, alt texts, slugs) with the rules the backoffice applies to new uploads, and clean up unused Storage files (see below)
+- `cleanup_alt_text.py` — narrower, alt-text-only companion to `normalize_data.py normalize`: reports (or, with `--apply`, fixes) artwork cover/gallery image alt text that still looks like a leftover camera/app file name (e.g. `IMG_0760`, `WhatsApp Image 2026-09-12 at 13.37.43`), without touching file names, Cache-Control, or slugs. Same `looks_like_filename()` heuristic, dry-run-by-default convention, and `runs/` report output as `normalize_data.py`.
 
 ## Requirements
 
@@ -124,4 +125,5 @@ manifests, cleanup logs) are git-ignored too.
 If it plans changes: `--apply`, then "Pubblica" in the backoffice, add any slug redirects from `redirects.json` to the
 site's `firebase.json`, and only after the site is republished run `cleanup-old-files --renamed` / `--orphans`
 (dry run first). If the backoffice rules in `slugify.ts` / `imageFileName.ts` change, regenerate the fixtures with
-`./tests/generate_ts_fixtures.sh` and run the tests before using the script.
+`./tests/generate_ts_fixtures.sh` and run the tests before using the script. `cleanup_alt_text.py find-filename-alts`
+(dry run first) can be run standalone whenever you just want an alt-text audit without a full `normalize` pass.
