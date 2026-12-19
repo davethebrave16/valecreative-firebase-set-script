@@ -98,6 +98,7 @@ class AltHeuristic(unittest.TestCase):
             ('An ancient man', 'IMG_1.jpg', 'uomo-antico'), ('Nonna', 'n.jpg', 'nonna'),
             ('Ritratto di Rino Gattuso', 'x.jpg', 'ritratto'), ('Le radici del futuro', 'IMG_2.JPG', 'le-radici-del-futuro'),
             ('Dipinto a olio di una piazza', 'WhatsApp Image.jpg', 'piazza'),
+            ('Foto in bianco e nero di un ponte sul fiume.', 'x.jpg', 'ponte'), ('Image of a cat', 'x.jpg', 'gatto'),
         ]
         for alt, file_name, slug in cases:
             with self.subTest(alt=alt):

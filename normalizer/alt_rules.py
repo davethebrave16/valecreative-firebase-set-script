@@ -2,7 +2,7 @@
 
 An alt is considered a leftover file name (and replaced) when it is empty, equals the file name/stem,
 equals the name of any other file in the bucket (e.g. a replaced TIFF), equals the slug, starts with a
-camera/app prefix, is only digits/underscores/separators, is snake_case without spaces, or contains an
+camera/app prefix (and has a digit or no spaces: "Foto di un ponte sul fiume" is a description), is only digits/underscores/separators, is snake_case without spaces, or contains an
 image extension. Anything else is treated as descriptive and left untouched.
 """
 from __future__ import annotations
@@ -32,7 +32,9 @@ def looks_like_filename(alt: str | None, file_name: str, slug: str | None = None
         return True
     if to_slug(a) in known_file_stems:
         return True
-    if (_CAMERA_PREFIX.match(a) or _ONLY_NUMBERS.match(a) or _HAS_EXTENSION.search(a) or _FILE_TOKENS.search(a)
+    # "Foto …" / "Image …" also open ordinary sentences: a camera/app name has a number in it or no spaces.
+    camera_name = _CAMERA_PREFIX.match(a) and (any(c.isdigit() for c in a) or not any(c.isspace() for c in a))
+    if (camera_name or _ONLY_NUMBERS.match(a) or _HAS_EXTENSION.search(a) or _FILE_TOKENS.search(a)
             or _SNAKE_CASE.match(a)):
         return True
     return False
